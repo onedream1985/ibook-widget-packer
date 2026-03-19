@@ -1,7 +1,7 @@
 ## Skill基本信息
 name: ibook-widget-packer
 description: 将 H5 游戏项目打包成 Apple iBook 支持的 .wdgt（Widget）格式。适用于：已有 H5 游戏项目（包含 index.html、CSS、JS 等文件），需要打包成 iBook Author 可用的 Widget 压缩包（.wdgt.zip）时使用。自动完成目录结构规范化、资源路径修正、Info.plist 生成、缩略图生成、最终 zip 打包全流程。适合想要用Mac平台的iBook Author软件制作带互动内容iBook电子书的爱好者。
-metadata:
+metadata:iBook，Widget
 author: onedream1985
 version: “1.0”
 compatibility: Linux/macOS 环境，需要 Python3（用于生成缩略图）、zip 命令行工具。
