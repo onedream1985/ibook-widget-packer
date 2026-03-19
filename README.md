@@ -1,3 +1,4 @@
+## Skill基本信息
 name: ibook-widget-packer
 description: 将 H5 游戏项目打包成 Apple iBook 支持的 .wdgt（Widget）格式。适用于：已有 H5 游戏项目（包含 index.html、CSS、JS 等文件），需要打包成 iBook Author 可用的 Widget 压缩包（.wdgt.zip）时使用。自动完成目录结构规范化、资源路径修正、Info.plist 生成、缩略图生成、最终 zip 打包全流程。适合想要用Mac平台的iBook Author软件制作带互动内容iBook电子书的爱好者。
 metadata:
@@ -9,7 +10,7 @@ iBook Widget Packer Skill
 概述
 本 Skill 将任意 H5 游戏项目打包成符合 Apple iBook Author Widget 规范的 .wdgt 格式压缩包，可直接导入 iBook Author 使用。
 
-Widget 包体规范
+## Widget 包体规范
 Apple iBook Widget（.wdgt）本质是一个特定结构的文件夹，在 macOS 上显示为 bundle 包。标准结构如下：
 
 your-game.wdgt/
@@ -21,44 +22,54 @@ your-game.wdgt/
     ├── style.css
     ├── game.js
     └── ...（其他资源）
-关键约束：
 
-index.html 必须在根目录
+
+## 关键约束：
+
+### index.html 必须在根目录
 Info.plist 必须在根目录，且包含 MainHTML 字段指向 index.html
 所有资源路径使用相对路径（如 peresources/style.css）
 压缩时文件夹本身要在 zip 顶层（即 zip 内容为 your-game.wdgt/...）
 执行步骤
 收到用户的打包请求后，按以下步骤执行：
 
-Step 1：确认源项目路径和输出名称
+### Step 1：确认源项目路径和输出名称
 询问或从上下文确认：
 源项目目录（包含 index.html 的目录）
 Widget 名称（将作为 .wdgt 文件夹名，建议英文+连字符，如 my-game）
 游戏显示名称（中文可以，用于 Info.plist 的 CFBundleDisplayName）
 版本号（默认 1.0）
 默认尺寸（默认 1024×768，适合 iPad 横屏）
-Step 2：分析源项目结构
+
+### Step 2：分析源项目结构
 读取源项目的 index.html，确认：
 
 引用了哪些 CSS/JS 文件及其路径
 是否已经有 peresources 子目录，还是所有文件平铺在根目录
 特殊资源（图片、音频、字体等）的位置
-Step 3：创建 Widget 目录结构
-# 创建 wdgt 文件夹
+
+### Step 3：创建 Widget 目录结构
+- 创建 wdgt 文件夹
+```
 WDGT_DIR="/path/to/output/your-game.wdgt"
 mkdir -p "$WDGT_DIR/peresources"
+```
 
-# 将 CSS、JS 等资源文件复制到 peresources/
+- 将 CSS、JS 等资源文件复制到 peresources/
+```
 cp source/style.css source/game.js source/*.js "$WDGT_DIR/peresources/"
-路径修正规则：
+```
 
+- 路径修正规则：
 若源 index.html 中引用路径为 style.css（平铺），则复制到 peresources/ 后，index.html 中需改为 peresources/style.css
 若源 index.html 中已经是 peresources/style.css，则路径无需修改，直接复制资源文件到对应位置
-Step 4：生成 index.html（根目录版本）
+
+### Step 4：生成 index.html（根目录版本）
 将修正了资源引用路径的 index.html 写入 your-game.wdgt/index.html。
 
-必须包含的 meta 标签（用于全屏适配）：
+- 必须包含的 meta 标签（用于全屏适配）：
 
+```
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -88,10 +99,14 @@ Step 5：生成 Info.plist
   <integer>768</integer>
 </dict>
 </plist>
-Step 6：生成缩略图
+```
+
+### Step 6：生成缩略图
 使用 Python3 + Pillow 生成渐变缩略图（若 Pillow 未安装，先执行 pip3 install Pillow）：
 
+```
 from PIL import Image, ImageDraw
+
 
 def make_thumb(size, path, game_name):
     w, h = size
@@ -111,17 +126,23 @@ def make_thumb(size, path, game_name):
 make_thumb((1024, 768),  'your-game.wdgt/Default.png', '游戏名称')
 make_thumb((2048, 1536), 'your-game.wdgt/Default@2x.png', '游戏名称')
 如果需要更好的缩略图效果，可以请用户提供截图，或用 PIL 绘制更精美的预览图。
+```
 
-Step 7：打包成 zip
+### Step 7：打包成 zip
+```
 cd /path/to/output/parent
 zip -r your-game.wdgt.zip your-game.wdgt/
-注意： 必须先 cd 到 wdgt 文件夹的父目录，再执行 zip，确保压缩包内顶层是 your-game.wdgt/ 文件夹。
+```
+**注意**： 必须先 cd 到 wdgt 文件夹的父目录，再执行 zip，确保压缩包内顶层是 your-game.wdgt/ 文件夹。
 
 Step 8：验证包体结构
 # 查看压缩包内容，确认结构正确
+```
 unzip -l your-game.wdgt.zip | head -20
+```
 期望看到：
 
+```
 Archive:  your-game.wdgt.zip
   your-game.wdgt/
   your-game.wdgt/index.html
@@ -131,10 +152,12 @@ Archive:  your-game.wdgt.zip
   your-game.wdgt/peresources/style.css
   your-game.wdgt/peresources/game.js
   ...
-Step 9：提供下载链接
+```
+
+### Step 9：提供下载链接
 使用 display_download_links 工具为用户提供 zip 文件的下载链接。
 
-iBook 使用方式（告知用户）
+**iBook 使用方式（告知用户）**
 打包完成后，请告知用户以下使用步骤：
 
 下载 your-game.wdgt.zip 到本地 Mac
@@ -146,7 +169,7 @@ iBook 使用方式（告知用户）
 
 屏幕适配最佳实践
 在 style.css 中加入响应式断点，确保游戏在不同设备上自适应：
-
+```
 /* iPad Pro 横屏 (≥1000pt) */
 @media screen and (min-width: 1000px) { ... }
 
@@ -158,20 +181,28 @@ iBook 使用方式（告知用户）
 
 /* 横屏低高度兼容 */
 @media screen and (max-height: 500px) { ... }
-同时在 html, body 加入：
+```
 
+同时在 html, body 加入：
+```
 html, body {
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
 }
-常见问题排查
-问题	原因	解决方案
-Widget 在 iBook 中显示空白	index.html 路径错误或资源404	检查 index.html 在 wdgt 根目录，资源路径使用相对路径
-缩略图不显示	Default.png 尺寸不对	确保 320×240 和 640×480
-游戏布局错乱	缺少 viewport meta	添加 viewport-fit=cover meta 标签
-音频无法播放	浏览器自动播放限制	监听用户首次交互事件后再播放音频
-zip 结构错误	打包路径问题	确保从 wdgt 父目录执行 zip 命令
-输出清单
+```
+
+## 常见问题排查 
+
+| 问题 | 原因 | 解决方案 |
+| :--- | :--- | :--- |
+| Widget 在 iBook 中显示空白 | index.html 路径错误或资源404 | 检查 index.html 在 wdgt 根目录，资源路径使用相对路径 |
+| 缩略图不显示 | Default.png 尺寸不对 | 确保 320×240 和 640×480 |
+| 游戏布局错乱 | 缺少 viewport meta | 添加 viewport-fit=cover meta 标签 |
+| 音频无法播放 | 浏览器自动播放限制 | 监听用户首次交互事件后再播放音频 |
+| zip 结构错误 | 打包路径问题 | 确保从 wdgt 父目录执行 zip 命令 |
+
+
+## 输出清单
 每次打包完成，向用户说明：
 
 ✅ Widget 名称和版本
