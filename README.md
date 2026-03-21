@@ -13,6 +13,7 @@ iBook Widget Packer Skill
 ## Widget 包体规范
 Apple iBook Widget（.wdgt）本质是一个特定结构的文件夹，在 macOS 上显示为 bundle 包。标准结构如下：
 
+```
 your-game.wdgt/
 ├── index.html          ← 主入口文件（必须）
 ├── Info.plist          ← Widget 配置文件（必须）
@@ -22,6 +23,7 @@ your-game.wdgt/
     ├── style.css
     ├── game.js
     └── ...（其他资源）
+```
 
 
 ## 关键约束：
@@ -160,7 +162,7 @@ Archive:  your-game.wdgt.zip
 **iBook 使用方式（告知用户）**
 打包完成后，请告知用户以下使用步骤：
 
-下载 your-game.wdgt.zip 到本地 Mac
+> 下载 your-game.wdgt.zip 到本地 Mac
 解压得到 your-game.wdgt 文件夹
 重命名确认：确保文件夹后缀为 .wdgt（macOS 会将其识别为 Widget bundle）
 导入 iBook Author：打开 iBook Author → 插入菜单 → Widget → HTML → 拖入 .wdgt 文件
