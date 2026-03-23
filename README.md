@@ -1,3 +1,10 @@
+## 更新说明
+```
+ibook-widget-packer/
+├── SKILL.md       ← 已更新：默认尺寸说明 & Info.plist 示例均改为 1366×1024
+└── pack_widget.py ← 已更新：generate_info_plist() 默认参数 width=1366, height=1024
+```
+
 ## Skill基本信息
 name: ibook-widget-packer
 description: 将 H5 游戏项目打包成 Apple iBook 支持的 .wdgt（Widget）格式。适用于：已有 H5 游戏项目（包含 index.html、CSS、JS 等文件），需要打包成 iBook Author 可用的 Widget 压缩包（.wdgt.zip）时使用。自动完成目录结构规范化、资源路径修正、Info.plist 生成、缩略图生成、最终 zip 打包全流程。适合想要用Mac平台的iBook Author软件制作带互动内容iBook电子书的爱好者。
